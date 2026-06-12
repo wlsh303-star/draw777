@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>班級重要資訊佈告欄</title>
+    
+    <!-- 引入 Tailwind CSS 確保響應式排版與快速套用樣式 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 引入 FontAwesome 圖示庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind 自訂顏色設定 (大地色與粉彩) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        warm: {
+                            50: '#fdf8f5',
+                            100: '#f8ece5',
+                            200: '#edd5c5',
+                            300: '#e0b69c',
+                            400: '#d08f6b',
+                            500: '#c57147',
+                            600: '#b85a37',
+                            700: '#99452d',
+                            800: '#7d3a28',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 隱藏捲軸但保持可滾動的優化設定 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fdf8f5; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e0b69c; 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d08f6b; 
+        }
+        body {
+            font-family: "Helvetica Neue", Helvetica, "PingFang TC", "LiHei Pro", "Hiragino Sans GB", "Microsoft JhengHei", "微軟正黑體", Arial ,sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-warm-50 text-warm-800 min-h-screen py-6 px-4 sm:p-8">
+
+    <!-- 主容器，限制最大寬度以適合手機與桌機閱讀 -->
+    <div class="max-w-2xl mx-auto space-y-6 sm:space-y-8">
+        
+        <!-- 頁首 Header -->
+        <header class="text-center pt-4 pb-2">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-warm-100 text-warm-600 mb-4 shadow-sm border border-warm-200">
+                <i class="fa-solid fa-chalkboard-user text-3xl"></i>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-bold text-warm-800 tracking-wider">班級重要資訊佈告欄</h1>
+            <p class="text-warm-600 mt-2 text-sm sm:text-base">陪伴孩子成長，是我們共同的喜悅 🌱</p>
+        </header>
+
+        <!-- 區塊 A：導師的話 -->
+        <section class="bg-white rounded-2xl shadow-sm border border-warm-100 overflow-hidden transform transition duration-300 hover:shadow-md">
+            <div class="bg-warm-100 px-6 py-4 flex items-center border-b border-warm-200">
+                <i class="fa-solid fa-comment-dots text-warm-600 text-xl mr-3"></i>
+                <h2 class="text-lg font-bold text-warm-800">導師的話</h2>
+            </div>
+            <div class="p-6">
+                <p class="text-stone-600 leading-relaxed text-justify mb-4">
+                    各位家長、同學們好：<br><br>
+                    ＡＩ太棒了。
+                </p>
+                <p class="text-stone-600 leading-relaxed text-justify">
+                    家長們若有任何關於孩子在校的學習或生活狀況想討論，都歡迎隨時透過聯絡簿或官方 Line 群組與我聯繫，感謝您的配合與支持！
+                </p>
+                <div class="mt-4 text-right text-warm-600 font-medium text-sm">
+                    — 班導師 敬上
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊 B：本週重要事項 -->
+        <section class="bg-white rounded-2xl shadow-sm border border-warm-100 overflow-hidden transform transition duration-300 hover:shadow-md">
+            <div class="bg-amber-50 px-6 py-4 flex items-center border-b border-amber-100">
+                <i class="fa-solid fa-clipboard-list text-amber-600 text-xl mr-3"></i>
+                <h2 class="text-lg font-bold text-amber-800">本週重要事項</h2>
+            </div>
+            <div class="p-6">
+                <ul class="space-y-4">
+                    <!-- 事項 1 -->
+                    <li class="flex items-start">
+                        <span class="flex-shrink-0 mt-1">
+                            <i class="fa-solid fa-circle-check text-amber-500"></i>
+                        </span>
+                        <div class="ml-3">
+                            <span class="inline-block bg-amber-100 text-amber-800 text-xs px-2 py-1 rounded-md font-semibold mb-1">10/24 (二)</span>
+                            <p class="text-stone-700">繳交「校外教學家長同意書」回條及費用。</p>
+                        </div>
+                    </li>
+                    <!-- 事項 2 -->
+                    <li class="flex items-start">
+                        <span class="flex-shrink-0 mt-1">
+                            <i class="fa-solid fa-circle-check text-amber-500"></i>
+                        </span>
+                        <div class="ml-3">
+                            <span class="inline-block bg-red-100 text-red-700 text-xs px-2 py-1 rounded-md font-semibold mb-1">10/26 (四) - 10/27 (五)</span>
+                            <p class="text-stone-700 font-medium">本學期第一次段考（請攜帶 2B 鉛筆與橡皮擦）。</p>
+                        </div>
+                    </li>
+                    <!-- 事項 3 -->
+                    <li class="flex items-start">
+                        <span class="flex-shrink-0 mt-1">
+                            <i class="fa-solid fa-circle-check text-amber-500"></i>
+                        </span>
+                        <div class="ml-3">
+                            <span class="inline-block bg-amber-100 text-amber-800 text-xs px-2 py-1 rounded-md font-semibold mb-1">10/27 (五)</span>
+                            <p class="text-stone-700">發放重補修 / 自學班 繳費通知單，請於期限內至超商繳納。</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 區塊 C：成績公告與榮譽榜 (新增) -->
+        <section class="bg-white rounded-2xl shadow-sm border border-warm-100 overflow-hidden transform transition duration-300 hover:shadow-md">
+            <div class="bg-emerald-50 px-6 py-4 flex items-center border-b border-emerald-100">
+                <i class="fa-solid fa-award text-emerald-600 text-xl mr-3"></i>
+                <h2 class="text-lg font-bold text-emerald-800">成績公告與榮譽榜</h2>
+            </div>
+            <div class="p-6">
+                <p class="text-stone-700 text-sm mb-3">恭喜以下同學在本次平時測驗中表現優異！</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[300px]">
+                        <thead>
+                            <tr class="bg-warm-50 text-warm-800 text-sm">
+                                <th class="py-2 px-3 border-b border-warm-200 whitespace-nowrap">科目</th>
+                                <th class="py-2 px-3 border-b border-warm-200">表現優異名單</th>
+                                <th class="py-2 px-3 border-b border-warm-200 whitespace-nowrap">班級平均</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm text-stone-600">
+                            <!-- 成績列 1 -->
+                            <tr class="border-b border-stone-100 hover:bg-stone-50">
+                                <td class="py-2 px-3 font-medium">國語文</td>
+                                <td class="py-2 px-3">王小明、陳大華、林小美</td>
+                                <td class="py-2 px-3 text-emerald-600 font-bold">85.2</td>
+                            </tr>
+                            <!-- 成績列 2 -->
+                            <tr class="border-b border-stone-100 hover:bg-stone-50">
+                                <td class="py-2 px-3 font-medium">英文</td>
+                                <td class="py-2 px-3">張小龍、李小芬</td>
+                                <td class="py-2 px-3 text-emerald-600 font-bold">82.5</td>
+                            </tr>
+                            <!-- 成績列 3 -->
+                            <tr class="hover:bg-stone-50">
+                                <td class="py-2 px-3 font-medium">數學</td>
+                                <td class="py-2 px-3">王小明、黃大寶</td>
+                                <td class="py-2 px-3 text-emerald-600 font-bold">78.4</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-4 p-3 bg-stone-50 rounded-lg text-xs text-stone-500">
+                    <i class="fa-solid fa-circle-info mr-1"></i> 保護學生隱私，個人詳細成績請至下方的「成績查詢系統」登入查看。
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊 D：學校重要連結 -->
+        <section class="bg-white rounded-2xl shadow-sm border border-warm-100 overflow-hidden transform transition duration-300 hover:shadow-md">
+            <div class="bg-stone-50 px-6 py-4 flex items-center border-b border-stone-100">
+                <i class="fa-solid fa-link text-stone-600 text-xl mr-3"></i>
+                <h2 class="text-lg font-bold text-stone-800">學校重要連結</h2>
+            </div>
+            <div class="p-6">
+                <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                    <!-- 連結按鈕 1 -->
+                    <a href="#" class="flex flex-col items-center justify-center p-4 rounded-xl bg-warm-50 text-warm-700 hover:bg-warm-100 hover:text-warm-800 transition-colors border border-warm-100 text-center">
+                        <i class="fa-solid fa-school mb-2 text-2xl"></i>
+                        <span class="text-sm font-medium">學校首頁</span>
+                    </a>
+                    <!-- 連結按鈕 2 -->
+                    <a href="#" class="flex flex-col items-center justify-center p-4 rounded-xl bg-warm-50 text-warm-700 hover:bg-warm-100 hover:text-warm-800 transition-colors border border-warm-100 text-center">
+                        <i class="fa-solid fa-chart-line mb-2 text-2xl"></i>
+                        <span class="text-sm font-medium">成績查詢系統</span>
+                    </a>
+                    <!-- 連結按鈕 3 -->
+                    <a href="#" class="flex flex-col items-center justify-center p-4 rounded-xl bg-warm-50 text-warm-700 hover:bg-warm-100 hover:text-warm-800 transition-colors border border-warm-100 text-center">
+                        <i class="fa-solid fa-file-signature mb-2 text-2xl"></i>
+                        <span class="text-sm font-medium">線上請假系統</span>
+                    </a>
+                    <!-- 連結按鈕 4 -->
+                    <a href="#" class="flex flex-col items-center justify-center p-4 rounded-xl bg-warm-50 text-warm-700 hover:bg-warm-100 hover:text-warm-800 transition-colors border border-warm-100 text-center">
+                        <i class="fa-solid fa-utensils mb-2 text-2xl"></i>
+                        <span class="text-sm font-medium">本月營養午餐</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 頁尾 -->
+        <footer class="text-center text-warm-500 text-xs sm:text-sm py-4">
+            <p id="lastUpdateText">最後更新時間：正在載入...</p>
+        </footer>
+
+    </div>
+
+    <!-- JavaScript 動態功能 -->
+    <script>
+        // 設定今天的日期為「最後更新時間」，增加佈告欄的即時感
+        function updateDate() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            
+            document.getElementById('lastUpdateText').innerText = `最後更新：${year}/${month}/${day}`;
+        }
+
+        // 當網頁載入完成後執行
+        window.onload = updateDate;
+    </script>
+</body>
+</html>
